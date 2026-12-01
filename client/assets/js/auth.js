@@ -231,6 +231,13 @@ async function initLogin() {
             return showAuthPopup("Password Required", "Please enter your password.", "error");
         }
 
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const originalBtnText = submitBtn ? submitBtn.textContent : "Login";
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Logging in...";
+        }
+
         try {
             const result = await API.post("/auth/login", payload);
             result.data.user.role = normalizeRole(result.data.user.role);
@@ -242,6 +249,11 @@ async function initLogin() {
             }, 900);
         } catch (error) {
             showAuthPopup("Login Failed", error.message || "Invalid Email Or Password.", "error");
+        } finally {
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalBtnText;
+            }
         }
     });
 }

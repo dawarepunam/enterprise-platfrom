@@ -1,4 +1,4 @@
-﻿:root {
+:root {
   --auth-primary: #1e40af;
   --auth-primary-soft: #60a5fa;
   --auth-primary-dark: #2563eb;
@@ -497,6 +497,10 @@ body {
   font-size: 15px;
   font-weight: 800;
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  position: relative;
+  z-index: 2;
   transition:
     transform 0.3s ease,
     box-shadow 0.3s ease,
@@ -629,9 +633,15 @@ body {
 }
 
 @media (max-width: 900px) {
+  html,
+  body {
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
   .auth-page-shell {
     display: grid;
     grid-template-columns: 1fr;
+    overflow: visible;
   }
   .auth-left-panel {
     display: none;
