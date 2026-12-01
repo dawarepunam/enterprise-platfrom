@@ -3,6 +3,7 @@ const http = require('http');
 const app = require('./app');
 const initSocket = require('./sockets');
 const connectDB = require('./config/db');
+const { ensureModuleUsers } = require('./scripts/seedModuleUsers');
 
 const PORT = process.env.PORT || 5003;
 const server = http.createServer(app);
@@ -11,7 +12,12 @@ const server = http.createServer(app);
 initSocket(server);
 
 // Connect to MongoDB and start server
-connectDB().then(() => {
+connectDB().then(async () => {
+  try {
+    await ensureModuleUsers({ resetExisting: false });
+  } catch (err) {
+    console.error('Module user auto-seed warning:', err.message);
+  }
   server.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
   });

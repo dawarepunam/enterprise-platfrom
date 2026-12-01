@@ -1,4 +1,10 @@
-const API_BASE_URL = `${window.location.origin}/api`;
+const RENDER_BACKEND_ORIGIN = "https://enterprise-platfrom.onrender.com";
+const isLocalHost = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+const isRenderHost = window.location.hostname.endsWith("onrender.com");
+const BACKEND_ORIGIN = isLocalHost || isRenderHost ? window.location.origin : RENDER_BACKEND_ORIGIN;
+const API_BASE_URL = `${BACKEND_ORIGIN}/api`;
+window.BACKEND_ORIGIN = BACKEND_ORIGIN;
+window.API_BASE_URL = API_BASE_URL;
 
 function normalizeApiOptions(methodOrOptions = "GET", data = null, isFormData = false) {
   if (typeof methodOrOptions === "object" && methodOrOptions !== null) {

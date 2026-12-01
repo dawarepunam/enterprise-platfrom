@@ -83,7 +83,7 @@ function getCurrentUser() {
 function logout() {
     const refreshToken = localStorage.getItem("refreshToken");
     if (refreshToken && typeof fetch === "function") {
-        fetch(`${window.location.origin}/api/auth/logout`, {
+        fetch(`${window.API_BASE_URL || `${window.location.origin}/api`}/auth/logout`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
